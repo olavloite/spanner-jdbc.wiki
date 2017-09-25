@@ -10,6 +10,13 @@ _(COL1, COL2, ...)_
 _SELECT COL1, COL2, ..._  
 _FROM other_table_  
 _WHERE COL3>? AND COL4=?_  
+* In version 0.15 and newer, the driver also supports bulk UPDATE operations using the INSERT-syntax in combination with a ON DUPLICATE KEY UPDATE-clause:  
+_INSERT INTO table_  
+_(COL1, COL2, ...)_  
+_SELECT COL1, COL2, ..._  
+_FROM table_  
+_WHERE COL3>? AND COL4=?_  
+_ON DUPLICATE KEY UPDATE_  
 
 **Does the driver support transactions?**  
 No, the driver currently ignores transaction statements. Support for transactions is planned in future releases.
