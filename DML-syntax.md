@@ -9,10 +9,11 @@ VALUES
 
 ### BULK INSERT
 INSERT INTO _table_name_ (_column_specifications_)  
-SELECT _value_specifications_
-FROM _table_name_
-WHERE _where_clause_
-
+SELECT _value_specifications_  
+FROM _table_name_  
+WHERE _where_clause_  
+  
+  
 ### UPDATE
 UPDATE _table_name_ SET  
 _column_name_ = _value_specification_ [, _column_name_ = _value_specification_ ...]  
@@ -20,12 +21,12 @@ WHERE _primary_key_column_ = _value_specification_ [AND _primary_key_column_ = _
 
 ### BULK UPDATE
 INSERT INTO _table_name_ (_column_specifications_)  
-SELECT _value_specifications_
-FROM _table_name_
-WHERE _where_clause_
-ON DUPLICATE KEY UPDATE
-
-
+SELECT _value_specifications_  
+FROM _table_name_  
+WHERE _where_clause_  
+ON DUPLICATE KEY UPDATE  
+  
+  
 ### DELETE
 DELETE FROM _table_name_  
 WHERE _primary_key_column_ = _value_specification_ [AND _primary_key_column_ = _value_specification_]  
