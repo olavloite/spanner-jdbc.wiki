@@ -4,7 +4,12 @@
 Yes, the driver does support these, although because of the underlying limits of Google Cloud Spanner, it only supports manipulation operations operating on one row at a time. In other words:
 * INSERT statements must specify a single 'VALUES (...)' specification
 * UPDATE and DELETE statements must specify a WHERE primary-key=:value clause. The primary-key could consist of multiple columns.
-
+* In version 0.15 and newer, the driver also supports bulk INSERT operations:  
+_INSERT INTO table_  
+_(COL1, COL2, ...)_  
+_SELECT COL1, COL2, ..._  
+_FROM other_table_  
+_WHERE COL3>? AND COL4=?_  
 
 **Does the driver support transactions?**  
 No, the driver currently ignores transaction statements. Support for transactions is planned in future releases.
