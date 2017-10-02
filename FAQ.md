@@ -1,28 +1,34 @@
 # Frequently Asked Questions
 
-**Does the driver support Data Manipulation Language statements (insert, update, delete)?**  
-Yes, the driver does support these, although because of the underlying limits of Google Cloud Spanner, it only supports manipulation operations operating on one row at a time. In other words:
-* INSERT statements must specify a single 'VALUES (...)' specification
-* UPDATE and DELETE statements must specify a WHERE primary-key=:value clause. The primary-key could consist of multiple columns.
-* In version 0.15 and newer, the driver also supports bulk INSERT operations:  
-_INSERT INTO table_  
-_(COL1, COL2, ...)_  
-_SELECT COL1, COL2, ..._  
-_FROM other_table_  
-_WHERE COL3>? AND COL4=?_  
-* In version 0.15 and newer, the driver also supports bulk UPDATE operations using the INSERT-syntax in combination with a ON DUPLICATE KEY UPDATE-clause:  
-_INSERT INTO table_  
-_(COL1, COL2, ...)_  
-_SELECT COL1, COL2, ..._  
-_FROM table_  
-_WHERE COL3>? AND COL4=?_  
-_ON DUPLICATE KEY UPDATE_  
+## Does the driver support Data Manipulation Language statements (insert, update, delete)?  
+Yes, the driver does support these, although because of the underlying limits of Google Cloud Spanner, it only supports manipulation operations operating on one row at a time. Bulk DML statements are translated into a combination of a SELECT-statement that retrieves the data that should be inserted/updated/deleted, and a series of single-row mutations actually updating the data.  
+  
+INSERT statements specifying a single 'VALUES (...)' specification are sent directly to the database  
+  
+UPDATE and DELETE statements specifying a WHERE primary-key=:value clause are also sent directly to the database. The primary-key could consist of multiple columns.  
+  
+Bulk INSERT statements are translated into a SELECT that retrieves the data to be inserted, and then a series of single-row insert statements:  
+  
+    INSERT INTO table  
+    (COL1, COL2, ...)  
+    SELECT COL1, COL2, ...  
+    FROM other_table  
+    WHERE COL3>? AND COL4=?  
+  
+Bulk INSERT statements can be used in combination with `ON DUPLICATE KEY UPDATE` to create an INSERT-OR-UPDATE statement:
+    
+    INSERT INTO table  
+    (COL1, COL2, ...)  
+    SELECT COL1, COL2, ...  
+    FROM table  
+    WHERE COL3>? AND COL4=?  
+    ON DUPLICATE KEY UPDATE  
+  
+## Does the driver support transactions?  
+Yes, normal JDBC transactions are supported. Please note that because of the way Cloud Spanner treats transactions, write operations during a transaction are buffered client side and only sent to the database at commit time. This means that write operations are also not visible for the running transaction before commit.
 
-**Does the driver support transactions?**  
-No, the driver currently ignores transaction statements. Support for transactions is planned in future releases.
 
-
-**Can I use the driver with tools like DBVisualizer?**  
+## Can I use the driver with tools like DBVisualizer / SQuirreL / Safe FME etc?  
 Yes, the driver can be used with third-party tools to access a Google Cloud Spanner database. Because the underlying Google Cloud Spanner API is used by the driver, and this API does some dynamic service loading, the driver must be placed in the JRE/lib/ext directory of the JRE that is used by the third-party tool. Follow these steps to use the driver with DBVisualizer:
 1. Download the driver **with dependencies** (https://github.com/olavloite/spanner-jdbc/releases) and place it in your JRE/lib/ext directory (this is necessary because of dynamic loading of services done by the underlying Google Cloudspanner API). Make sure you place it in the lib/ext directory of the JRE you are actually using with DBVisualizer.
 1. Open DBVisualizer and open Driver Manager. Click on Create a new Driver.
