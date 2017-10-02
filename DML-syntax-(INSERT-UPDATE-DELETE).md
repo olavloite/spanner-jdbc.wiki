@@ -43,7 +43,14 @@ Google Cloud Spanner does not natively support DML statements (INSERT, UPDATE, D
 
   
 ### VALUE_SPECIFICATION
-Values can be specified as normal SQL literals, with a couple of exceptions:
+Values can be specified as normal SQL literals, with a couple of exceptions:  
+You can use the specifications of Google Cloud Spanner: [https://cloud.google.com/spanner/docs/functions-and-operators#casting](https://cloud.google.com/spanner/docs/functions-and-operators#casting)  
+Examples:
+* DATE: CAST('2017-10-01' AS DATE)
+* TIMESTAMP: CAST('2017-10-01 10:00:00 Europe/Amsterdam' AS TIMESTAMP)
+
+
+Or you can use the expressions supported by the SQL Parser:
 * BYTES should be specified in hex format: _0x00aa11bb_
 * DATE: _{d 'yyyy-mm-dd'}_
 * TIMESTAMP: _{ts 'yyyy-mm-dd hh:mm:ss.f . . .'}_ (second fractions are optional)
