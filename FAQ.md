@@ -29,10 +29,21 @@ Yes, normal JDBC transactions are supported. Please note that because of the way
 
 
 ## Can I use the driver with tools like DBVisualizer / SQuirreL / Safe FME etc?  
-Yes, the driver can be used with third-party tools to access a Google Cloud Spanner database. Because the underlying Google Cloud Spanner API is used by the driver, and this API does some dynamic service loading, the driver must be placed in the JRE/lib/ext directory of the JRE that is used by the third-party tool. Follow these steps to use the driver with DBVisualizer:
+Yes, the driver can be used with third-party tools to access a Google Cloud Spanner database. Because the underlying Google Cloud Spanner API is used by the driver, and this API does some dynamic service loading, you sometimes need to place the driver in special folders.  
+  
+### DBVisualizer
+Follow these steps to use the driver with DBVisualizer:  
 1. Download the driver **with dependencies** (https://github.com/olavloite/spanner-jdbc/releases) and place it in your JRE/lib/ext directory (this is necessary because of dynamic loading of services done by the underlying Google Cloudspanner API). Make sure you place it in the lib/ext directory of the JRE you are actually using with DBVisualizer.
 1. Open DBVisualizer and open Driver Manager. Click on Create a new Driver.
 1. Give it the name Cloudspanner
 1. URL format is jdbc:cloudspanner://localhost;Project=projectId;Instance=instanceId;Database=databaseName;PvtKeyPath=key_file
 1. Driver class is automatically selected.
 1. Close the Driver Manager and make a new connection using the new driver.
+  
+### SQuirreL
+Follow these steps to use the driver with SQuirreL:
+1. Download the driver **with dependencies** (https://github.com/olavloite/spanner-jdbc/releases) and place it in the /lib directory of your SQuirreL install.
+1. Open SQuirreL and click on the menu item Drivers | New Driver...
+1. Click on the button List Drivers in the popup window. The CloudSpannerDriver should automatically be found.
+1. Give the driver a name (CloudSpanner) and optionally enter an example URL.
+1. Click on OK and you are ready to create a connection using the CloudSpannerDriver.
