@@ -10,4 +10,4 @@ The Google Cloud Spanner JDBC Driver supports the following connection propertie
 * AllowExtendedMode: Set this property to *true* to allow larger bulk inserts/updates/deletes than normally allowed by Cloud Spanner. When this property is set, the driver will try to break large updates into several batches in order to circumvent the [known transaction quotas of Google Cloud Spanner](https://cloud.google.com/spanner/quotas). Large insert/update/delete statements will be executed in several batches, each batch being its own transaction separate from the running transaction on your current JDBC connection. This means that the statement will *NOT* be executed as one single transaction, but as a number of transactions, each of which could fail.
   
 ## Example URL
-`jdbc:cloudspanner://localhost;Project=adroit-valve-123456;Instance=test-instance;Database=test-db;PvtKeyPath=C:\Users\MyUserName\Documents\CloudSpannerKeys\cloudspanner-key.json`
+`jdbc:cloudspanner://localhost;Project=adroit-valve-123456;Instance=test-instance;Database=test-db;PvtKeyPath=C:\Users\MyUserName\Documents\CloudSpannerKeys\cloudspanner-key.json;AllowExtendedMode=true`
