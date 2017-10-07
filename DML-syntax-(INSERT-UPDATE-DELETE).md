@@ -52,19 +52,19 @@ For client side literals you must use expressions supported by the SQL Parser:
 * TIMESTAMP: _{ts 'yyyy-mm-dd hh:mm:ss.f . . .'}_ (second fractions are optional)
 * TIME: _{t 'yyyy-mm-dd hh:mm:ss.f . . .'}_ (second fractions are optional)
 
-Client side literals must be used in statements like these:
-INSERT INTO TAB1 (COL1, COL2, COL3)
-VALUES
-(1, {d '2017-10-01'}, {ts '2017-10-01 10:05:10'})
-
-UPDATE TAB1 SET
-COL2={d '2017-10-01'},
-COL3={ts '2017-10-01 10:05:10'}
-WHERE COL1=1
-
+Client side literals must be used in statements like these:  
+INSERT INTO TAB1 (COL1, COL2, COL3)  
+VALUES  
+(1, {d '2017-10-01'}, {ts '2017-10-01 10:05:10'})  
+  
+UPDATE TAB1 SET  
+COL2={d '2017-10-01'},  
+COL3={ts '2017-10-01 10:05:10'}  
+WHERE COL1=1  
+  
 #### Server side literals
 For server side literals you must use the specifications of Google Cloud Spanner: [https://cloud.google.com/spanner/docs/functions-and-operators#casting](https://cloud.google.com/spanner/docs/functions-and-operators#casting)  
-Examples:
+Examples:  
 * DATE: CAST('2017-10-01' AS DATE)
 * TIMESTAMP: CAST('2017-10-01 10:00:00 Europe/Amsterdam' AS TIMESTAMP)
 
