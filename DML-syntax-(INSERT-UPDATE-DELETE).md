@@ -68,4 +68,15 @@ Examples:
 * DATE: CAST('2017-10-01' AS DATE)
 * TIMESTAMP: CAST('2017-10-01 10:00:00 Europe/Amsterdam' AS TIMESTAMP)
 
-Server side literals must be used in all other statements (including bulk INSERT and UPDATE statements).
+Server side literals must be used in all other statements (including bulk INSERT and UPDATE statements).  
+  
+Examples:  
+INSERT INTO TAB1 (COL1, COL2, COL3)  
+SELECT COL4, CAST('2017-10-01' AS DATE), CAST('2017-10-01 10:00:00 Europe/Amsterdam' AS TIMESTAMP)  
+FROM TAB2  
+WHERE COL5<1000  
+  
+UPDATE TAB1 SET  
+COL2=CAST('2017-10-01' AS DATE),  
+COL3=CAST('2017-10-01 10:00:00 Europe/Amsterdam' AS TIMESTAMP)  
+WHERE COL1<1000    
