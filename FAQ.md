@@ -27,6 +27,8 @@ Bulk INSERT statements can be used in combination with `ON DUPLICATE KEY UPDATE`
 ## Does the driver support transactions?  
 Yes, normal JDBC transactions are supported. Please note that because of the way Cloud Spanner treats transactions, write operations during a transaction are buffered client side and only sent to the database at commit time. This means that write operations are also not visible for the running transaction before commit.
 
+## Does the driver support distributed transactions (XA transactions)?
+Yes, as of version 0.20 distributed transactions are supported. This feature should currently be considered a beta feature. Please report any issues you might encounter with it.
 
 ## Can I use the driver with tools like DBVisualizer / SQuirreL / Safe FME etc?  
 Yes, the driver can be used with third-party tools to access a Google Cloud Spanner database. Because the underlying Google Cloud Spanner API is used by the driver, and this API does some dynamic service loading, you sometimes need to place the driver in special folders.  
