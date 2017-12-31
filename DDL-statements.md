@@ -73,6 +73,8 @@ create table test1 (id int64 not null, name string(100)) primary key (id);
 create table test2 (id int64 not null, name string(100)) primary key (id);
 create table test3 (id int64 not null, name string(100)) primary key (id);
 
+-- Execute batch
+EXECUTE_DDL_BATCH;
 -- Show running operations
 SHOW_DDL_OPERATIONS;
 -- Wait for operations to finish
