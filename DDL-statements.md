@@ -40,7 +40,7 @@ drop table test3;
 -- Show running operations
 SHOW_DDL_OPERATIONS;
 -- Wait for drops to finish
-WAIT_FOR_DDL_OPERATIONS
+WAIT_FOR_DDL_OPERATIONS;
 -- Show the operations once more (they should now all be finished)
 SHOW_DDL_OPERATIONS;
 
@@ -76,7 +76,7 @@ create table test3 (id int64 not null, name string(100)) primary key (id);
 -- Show running operations
 SHOW_DDL_OPERATIONS;
 -- Wait for operations to finish
-WAIT_FOR_DDL_OPERATIONS
+WAIT_FOR_DDL_OPERATIONS;
 -- Show the operations once more (they should now all be finished)
 SHOW_DDL_OPERATIONS;
 
