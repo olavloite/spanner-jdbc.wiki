@@ -8,22 +8,24 @@ INSERT statements specifying a single 'VALUES (...)' specification are sent dire
 UPDATE and DELETE statements specifying a WHERE primary-key=:value clause are also sent directly to the database. The primary-key could consist of multiple columns.  
   
 Bulk INSERT statements are translated into a SELECT that retrieves the data to be inserted, and then a series of single-row insert statements:  
-  
-    INSERT INTO table  
-    (COL1, COL2, ...)  
-    SELECT COL1, COL2, ...  
-    FROM other_table  
-    WHERE COL3>? AND COL4=?  
+```SQL
+INSERT INTO table  
+(COL1, COL2, ...)  
+SELECT COL1, COL2, ...  
+FROM other_table  
+WHERE COL3>? AND COL4=?  
+```
   
 Bulk INSERT statements can be used in combination with `ON DUPLICATE KEY UPDATE` to create an INSERT-OR-UPDATE statement:
     
+```SQL
     INSERT INTO table  
     (COL1, COL2, ...)  
     SELECT COL1, COL2, ...  
     FROM table  
     WHERE COL3>? AND COL4=?  
     ON DUPLICATE KEY UPDATE  
-  
+```  
 ## Does the driver support transactions?  
 Yes, normal JDBC transactions are supported. Please note that because of the way Cloud Spanner treats transactions, write operations during a transaction are buffered client side and only sent to the database at commit time. This means that write operations are also not visible for the running transaction before commit.
 
