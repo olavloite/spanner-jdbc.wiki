@@ -16,4 +16,6 @@ The Google Cloud Spanner JDBC Driver supports the following connection propertie
 If AllowExtendedMode is not set (or set to false), the driver will never try to break up large updates into several batches. If you issue a statement that exceeds the transaction quotas of Cloud Spanner, Cloud Spanner will report an error and the transaction will be rolled back. You could still try to split your statement into several smaller updates and run these manually in different transactions.
   
 ## Example URL
-`jdbc:cloudspanner://localhost;Project=adroit-valve-123456;Instance=test-instance;Database=test-db;PvtKeyPath=C:\Users\MyUserName\Documents\CloudSpannerKeys\cloudspanner-key.json;AllowExtendedMode=true;AsyncDdlOperations=true`
+```
+jdbc:cloudspanner://localhost;Project=adroit-valve-123456;Instance=test-instance;Database=test-db;PvtKeyPath=C:\Users\MyUserName\Documents\CloudSpannerKeys\cloudspanner-key.json;AllowExtendedMode=true;AsyncDdlOperations=true
+```
