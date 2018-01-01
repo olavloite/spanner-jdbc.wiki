@@ -48,7 +48,10 @@ RESET_CONNECTION_PROPERTY AsyncDdlOperations;
 ```
 
 ## Batched Execution
-Google Cloud Spanner also allows DDL statements to be batched together and executed largely in parallel. This also significantly speeds up the total execution time for a large DDL script. When you use the JDBC driver programmatically, you can achieve this batching easily by using the batching functionality of Statement:
+Google Cloud Spanner also allows DDL statements to be batched together and executed largely in parallel. This also significantly speeds up the total execution time for a large DDL script.
+
+### Programmatically
+When you use the JDBC driver programmatically, you can achieve this batching easily by using the batching functionality of Statement:
 
 ```Java
 Statement statement = connection.createStatement();
@@ -59,6 +62,7 @@ for(String ddl : largeScript)
 statement.executeBatch();
 ```
 
+### Scripted (Standard database tool)
 If you use the driver in combination with a standard database tool, like for example DBeaver, you do not have control over how the tool sends a script to the database. The driver therefore offers the possibility of automatically batching DDL statements together using the AutoBatchDdlOperations property. This property can be set both as a property or part of the connection URL, as well as dynamically using a SET_CONNECTION_PROPERTY statement. The latter is the preferred way of using this mode, as it gives you better control over what happens. You can combine batching with background execution.
 
 ```SQL
