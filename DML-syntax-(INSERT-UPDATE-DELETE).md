@@ -12,6 +12,7 @@ Google Cloud Spanner does not natively support DML statements (INSERT, UPDATE, D
     SELECT _value_specifications_  
     FROM _table_name_  
     WHERE _where_clause_  
+    [ON DUPLICATE KEY UPDATE]
   
   
 ### UPDATE
