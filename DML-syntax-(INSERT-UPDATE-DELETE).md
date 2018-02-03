@@ -13,7 +13,8 @@ Google Cloud Spanner does not natively support DML statements (INSERT, UPDATE, D
     FROM _table_name_  
     WHERE _where_clause_  
     [ON DUPLICATE KEY UPDATE]
-  
+
+If `ON DUPLICATE KEY UPDATE` is added to the end of an insert statement, the driver will generate an Insert-Or-Update statement. If a record with the same primary key value is already present in the table, the columns specified in the `_column_specifications_` will be updated and no constraint violation exception will be thrown. 
   
 ### UPDATE
     UPDATE _table_name_ SET  
