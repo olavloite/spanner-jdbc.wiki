@@ -3,46 +3,57 @@
 Google Cloud Spanner does not natively support DML statements (INSERT, UPDATE, DELETE). The JDBC driver therefore defines its own syntax for DML statements. Because of the limitations of the underlying Cloudspanner API, the actual updating is limited to updating single rows. The driver is however able to analyze SQL-statements and convert these into a bulk of updates on single rows. This is done by specifying a SELECT-statement as part of the INSERT- or UPDATE-statement. This SELECT-statement is used by the driver to obtain a resultset with the values that should be used for the update, and are sent back to Google Cloud Spanner as INSERT/UPDATE-statements.
 
 ### INSERT
-    INSERT INTO _table_name_ (_column_specifications_)  
-    VALUES  
-    (_value_specifications_)  
+```SQL
+INSERT INTO _table_name_ (_column_specifications_)  
+VALUES (_value_specifications_)  
+```
 
 ### BULK INSERT
-    INSERT INTO _table_name_ (_column_specifications_)  
-    SELECT _value_specifications_  
-    FROM _table_name_  
-    WHERE _where_clause_  
-    [ON DUPLICATE KEY UPDATE]
+```SQL
+INSERT INTO _table_name_ (_column_specifications_)  
+SELECT _value_specifications_  
+FROM _table_name_  
+WHERE _where_clause_  
+[ON DUPLICATE KEY UPDATE]
+```
 
 If `ON DUPLICATE KEY UPDATE` is added to the end of an insert statement, the driver will generate an Insert-Or-Update statement. If a record with the same primary key value is already present in the table, the columns specified in the `_column_specifications_` will be updated and no constraint violation exception will be thrown. 
   
 ### UPDATE
-    UPDATE _table_name_ SET  
-    _column_name_ = _value_specification_ [, _column_name_ = _value_specification_ ...]  
-    WHERE _primary_key_column_ = _value_specification_ [AND _primary_key_column_ = _value_specification_]  
+```SQL
+UPDATE _table_name_ SET  
+_column_name_ = _value_specification_ [, _column_name_ = _value_specification_ ...]  
+WHERE _primary_key_column_ = _value_specification_ [AND _primary_key_column_ = _value_specification_]  
+```
 
 ### BULK UPDATE
-    UPDATE _table_name_ SET  
-    _column_name_ = _value_specification_ [, _column_name_ = _value_specification_ ...]  
-    WHERE _where_clause_  
+```SQL
+UPDATE _table_name_ SET  
+_column_name_ = _value_specification_ [, _column_name_ = _value_specification_ ...]  
+WHERE _where_clause_  
+```
   
-  Alternative insert-or-update:  
+Alternative insert-or-update:  
 
-    INSERT INTO _table_name_ (_column_specifications_)  
-    SELECT _value_specifications_  
-    FROM _table_name_  
-    WHERE _where_clause_  
-    ON DUPLICATE KEY UPDATE  
-  
+```SQL
+INSERT INTO _table_name_ (_column_specifications_)  
+SELECT _value_specifications_  
+FROM _table_name_  
+WHERE _where_clause_  
+ON DUPLICATE KEY UPDATE  
+```  
   
 ### DELETE
-    DELETE FROM _table_name_  
-    WHERE _primary_key_column_ = _value_specification_ [AND _primary_key_column_ = _value_specification_]  
+```SQL
+DELETE FROM _table_name_  
+WHERE _primary_key_column_ = _value_specification_ [AND _primary_key_column_ = _value_specification_]  
+```
   
 ### BULK DELETE
-    DELETE FROM _table_name_  
-    WHERE _where_clause_
-
+```SQL
+DELETE FROM _table_name_  
+WHERE _where_clause_
+```
   
 ### VALUE_SPECIFICATION
 When specifying a value as a literal, the notation to use depends on whether you let Google Cloud Spanner SELECT the value (server side literals) or whether you are specifying a literal client side. Client side literals are literals that are used when you specify a single row INSERT or UPDATE statement.
