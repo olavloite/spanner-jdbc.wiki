@@ -3,6 +3,18 @@ Data Definition Language statements (CREATE TABLE, CREATE INDEX, ALTER TABLE, DR
 
 DDL statements are quite slow on Google Cloud Spanner. The JDBC driver therefore contains a number of tricks and special commands to make it easier to deal with this.
 
+## IF [NOT] EXISTS
+The driver supports MySQL style `IF [NOT] EXISTS` clauses in `CREATE TABLE/INDEX` and `DROP TABLE/INDEX` statements:
+```SQL
+CREATE TABLE IF NOT EXISTS TEST1 (ID INT64 NOT NULL, NAME STRING(100) NOT NULL, DESCRIPTION STRING(200)) PRIMARY KEY (ID);
+CREATE INDEX IF NOT EXISTS IDX_TEST1 ON TEST1 (DESCRIPTION);
+CREATE UNIQUE INDEX IF NOT EXISTS IDX_TEST2 ON TEST1 (NAME);
+
+DROP TABLE IF EXISTS TEST1;
+DROP INDEX IF EXISTS IDX_TEST1;
+```
+
+
 ## Asynchronous Execution
 DDL statements can be sent to Google Cloud Spanner for execution in the background, releasing the connection for other statements while the DDL operation runs in the background. Use the connection property `AsyncDdlOperations` to enable/disable asynchronous execution of DDL statements. The property can be set during the creation of the connection (as a property or a part of the URL), or it can be changed dynamically using a SET_CONNECTION_PROPERTY statement. Issuing the following statements enables, disables and resets the async mode (resetting means setting the value equal to the initial value for the connection):
 
