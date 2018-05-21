@@ -66,15 +66,52 @@ For client side literals you must use expressions supported by the SQL Parser:
 * TIME: _{t 'yyyy-mm-dd hh:mm:ss.f . . .'}_ (second fractions are optional)
 
 Client side literals must be used in statements like these:  
-INSERT INTO TAB1 (COL1, COL2, COL3)  
-VALUES  
-(1, {d '2017-10-01'}, {ts '2017-10-01 10:05:10'})  
-  
-UPDATE TAB1 SET  
-COL2={d '2017-10-01'},  
-COL3={ts '2017-10-01 10:05:10'}  
-WHERE COL1=1  
-  
+```SQL
+INSERT INTO TAB1 (COL1, COL2, COL3)
+VALUES
+(1, {d '2017-10-01'}, {ts '2017-10-01 10:05:10'})
+
+UPDATE TAB1 SET
+COL2={d '2017-10-01'},
+COL3={ts '2017-10-01 10:05:10'}
+WHERE COL1=1
+```
+
+#### Array literals
+Array literals can be specified using string literals containing curly braces. String-, date-, and timestamp literals in array literals must be enclosed in double quotes. Examples:
+
+```SQL
+-- INT64 array
+INSERT INTO TAB1 (ARRAYCOL1)
+VALUES
+('{1,2,3}')
+
+-- FLOAT64 array
+INSERT INTO TAB1 (ARRAYCOL1)
+VALUES
+('{1.0, 2.5, 3.14159265359}')
+
+-- BOOL array
+INSERT INTO TAB1 (ARRAYCOL1)
+VALUES
+('{true, true, false}')
+
+-- STRING array (note the double quotes)
+INSERT INTO TAB1 (ARRAYCOL1)
+VALUES
+('{"one", "two", "three"}')
+
+-- DATE array (note the double quotes)
+INSERT INTO TAB1 (ARRAYCOL1)
+VALUES
+('{ {d "2017-10-01"}, {d "2018-05-17"}, {d "2018-05-20"} }')
+
+-- TIMESTAMP array (note the double quotes)
+INSERT INTO TAB1 (ARRAYCOL1)
+VALUES
+('{ {ts "2017-10-01 10:05:10"}, {ts "2018-05-20 15:45:20.12345"} }')
+```
+
 #### Server side literals
 For server side literals you must use the specifications of Google Cloud Spanner: [https://cloud.google.com/spanner/docs/functions-and-operators#casting](https://cloud.google.com/spanner/docs/functions-and-operators#casting)  
 Examples:  
@@ -83,13 +120,15 @@ Examples:
 
 Server side literals must be used in all other statements (including bulk INSERT and UPDATE statements).  
   
-Examples:  
-INSERT INTO TAB1 (COL1, COL2, COL3)  
-SELECT COL4, CAST('2017-10-01' AS DATE), CAST('2017-10-01 10:00:00 Europe/Amsterdam' AS TIMESTAMP)  
-FROM TAB2  
-WHERE COL5<1000  
-  
-UPDATE TAB1 SET  
-COL2=CAST('2017-10-01' AS DATE),  
-COL3=CAST('2017-10-01 10:00:00 Europe/Amsterdam' AS TIMESTAMP)  
-WHERE COL1<1000    
+Examples:
+```SQL
+INSERT INTO TAB1 (COL1, COL2, COL3)
+SELECT COL4, CAST('2017-10-01' AS DATE), CAST('2017-10-01 10:00:00 Europe/Amsterdam' AS TIMESTAMP)
+FROM TAB2
+WHERE COL5<1000
+
+UPDATE TAB1 SET
+COL2=CAST('2017-10-01' AS DATE),
+COL3=CAST('2017-10-01 10:00:00 Europe/Amsterdam' AS TIMESTAMP)
+WHERE COL1<1000
+```
